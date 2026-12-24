@@ -1,9 +1,9 @@
 /**
  * REVERA METABOLIC HEALTH — Interactive Controls
  * - Expandable service overview cards
- * - Testimonials horizontal carousel
- * - Contact Form validation & POST /api/contact submission
- * - FAQ accordion & About Coach local preview editor
+ * - Testimonials horizontal carousel & enlarged result lightbox
+ * - Contact Form validation & direct Email/WhatsApp inquiry handoff
+ * - FAQ accordion, About Coach preview editor & interactive card deck
  */
 (function () {
   'use strict';
@@ -195,14 +195,13 @@
       const messageIn = form.querySelector('[name="message"]');
       const consentIn = form.querySelector('[name="privacyConsent"]');
       const statusEl = form.querySelector('.js-contact-status');
-      const submitBtn = form.querySelector('[type="submit"]');
 
       function setErr(field, msg) {
         const el = form.querySelector(`[data-ct-err="${field}"]`);
         if (el) el.textContent = msg || '';
       }
 
-      form.addEventListener('submit', async (e) => {
+      form.addEventListener('submit', (e) => {
         e.preventDefault();
         if (statusEl) {
           statusEl.className = 'form-status-banner js-contact-status';
@@ -245,44 +244,25 @@
         }
         if (!ok) return;
 
-        const origText = submitBtn ? submitBtn.textContent : '';
-        if (submitBtn) {
-          submitBtn.disabled = true;
-          submitBtn.textContent = 'Sending...';
-        }
+        const details = [
+          `Website Contact Inquiry — REVERA Metabolic Health`,
+          `Full Name: ${fullName}`,
+          `Email: ${email}`,
+          `Phone: ${phone}`,
+          `Subject: ${subject}`,
+          `Message: ${message}`
+        ].join('\n');
 
-        try {
-          const res = await fetch('/api/contact', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-            body: JSON.stringify({ fullName, email, phone, subject, message, privacyConsent })
-          });
-          const data = await res.json().catch(() => ({}));
-          if (!res.ok) {
-            if (data.field) setErr(data.field, data.error);
-            if (statusEl) {
-              statusEl.textContent = data.error || 'Unable to send message. Please check the fields and try again.';
-              statusEl.classList.add('is-error');
-            }
-            return;
-          }
+        const mailHref = `mailto:reverametabolichealth@gmail.com?subject=${encodeURIComponent(
+          `REVERA Contact Inquiry: ${subject}`
+        )}&body=${encodeURIComponent(details)}`;
 
-          if (statusEl) {
-            statusEl.textContent = `Thank you, ${fullName}. Your message (${data.inquiryRef}) has been received and we will respond shortly.`;
-            statusEl.classList.add('is-success');
-          }
-          form.reset();
-        } catch {
-          if (statusEl) {
-            statusEl.textContent = 'Message could not be sent because the server is offline. Please start the Node server or reach out via direct email.';
-            statusEl.classList.add('is-error');
-          }
-        } finally {
-          if (submitBtn) {
-            submitBtn.disabled = false;
-            submitBtn.textContent = origText;
-          }
+        if (statusEl) {
+          statusEl.textContent = `Opening your email client to send your inquiry, ${fullName}...`;
+          statusEl.classList.add('is-success');
         }
+        window.location.href = mailHref;
+        form.reset();
       });
     });
   }

@@ -1,8 +1,7 @@
 /**
  * REVERA METABOLIC HEALTH — Discovery Call Booking Wizard
- * Handles Personal Info (incl. Age & Gender), Category A/B dynamic sub-services,
- * Additional Details, live server slot availability (/api/availability),
- * and real reservation persistence (/api/bookings) with strict error handling.
+ * Pure browser JavaScript wizard for Personal Info, Category A/B dynamic
+ * sub-services, time slot selection, validation, and direct Email / WhatsApp send.
  */
 (function () {
   'use strict';
@@ -222,33 +221,11 @@
       }
     }
 
-    async function loadAvailability(dateStr) {
+    function loadAvailability(dateStr) {
       if (!dateStr) return;
+      renderSlots(DEFAULT_SLOTS.map((time) => ({ time, available: true })));
       if (slotStatusNote) {
-        slotStatusNote.textContent = 'Checking live slot availability...';
-      }
-      try {
-        const res = await fetch(`/api/availability?date=${encodeURIComponent(dateStr)}`, {
-          headers: { Accept: 'application/json' }
-        });
-        if (!res.ok) throw new Error('Availability lookup failed');
-        const data = await res.json();
-        if (Array.isArray(data.slots)) {
-          renderSlots(data.slots);
-          if (slotStatusNote) {
-            const openCount = data.slots.filter((s) => s.available).length;
-            slotStatusNote.textContent =
-              openCount > 0
-                ? `${openCount} consultation slot${openCount === 1 ? '' : 's'} available on ${dateStr}.`
-                : 'All slots on this date are currently reserved. Please choose another date.';
-          }
-          return;
-        }
-      } catch {
-        renderSlots(DEFAULT_SLOTS.map((time) => ({ time, available: true })));
-        if (slotStatusNote) {
-          slotStatusNote.textContent = 'Select your preferred date and time slot (10:00 AM – 7:00 PM IST).';
-        }
+        slotStatusNote.textContent = `Select your preferred time slot on ${dateStr} (10:00 AM – 7:00 PM IST).`;
       }
     }
 
@@ -378,7 +355,7 @@
       btn.addEventListener('click', () => goToStep(Math.max(1, state.step - 1)));
     });
 
-    wizard.addEventListener('submit', async (e) => {
+    wizard.addEventListener('submit', (e) => {
       e.preventDefault();
       clearAlert();
       if (!validateStep1()) return goToStep(1);
@@ -386,62 +363,10 @@
       if (!validateStep3()) return goToStep(3);
       if (!validateStep4()) return;
 
-      const origText = submitBtn ? submitBtn.textContent : '';
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.textContent = 'Reserving Slot...';
-      }
-
-      try {
-        const res = await fetch('/api/bookings', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({
-            fullName: state.fullName,
-            phone: state.phone,
-            email: state.email,
-            age: Number(state.age),
-            gender: state.gender,
-            category: state.category,
-            subService: state.subService,
-            concern: state.concern,
-            date: state.date,
-            timeSlot: state.timeSlot,
-            consultationMode: state.consultationMode,
-            privacyConsent: state.privacyConsent
-          })
-        });
-
-        if (res.status === 404 || res.status === 405) {
-          showStaticBookingFallback();
-          return;
-        }
-
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok) {
-          if (res.status === 409) {
-            state.timeSlot = '';
-            loadAvailability(state.date);
-          }
-          if (data.field) setError(data.field, data.error);
-          showErrorAlert(data.error || 'Unable to reserve your slot right now. Please try again.');
-          return;
-        }
-
-        resetWizardForm();
-        goToStep(1);
-        showSuccessNotice('Thank you! Your Discovery Call request has been submitted.');
-      } catch {
-        showStaticBookingFallback();
-      } finally {
-        if (submitBtn) {
-          submitBtn.disabled = false;
-          submitBtn.textContent = origText;
-        }
-      }
+      showBookingSendOptions();
     });
 
-    function showStaticBookingFallback() {
+    function showBookingSendOptions() {
       if (!alertBox) return;
       const details = [
         `Discovery Call Request — REVERA Metabolic Health`,
@@ -462,16 +387,16 @@
       )}&body=${encodeURIComponent(details)}`;
       const waHref = `https://wa.me/917750916169?text=${encodeURIComponent(details)}`;
 
-      alertBox.className = 'form-status-banner is-error js-bk-alert';
+      alertBox.className = 'form-status-banner is-success js-bk-alert';
       alertBox.style.display = 'block';
       alertBox.textContent = '';
 
       const titleStrong = document.createElement('strong');
-      titleStrong.textContent = 'Slot not reserved yet: ';
+      titleStrong.textContent = 'Request prepared — confirm via Email or WhatsApp: ';
       alertBox.appendChild(titleStrong);
       alertBox.appendChild(
         document.createTextNode(
-          'Automatic server booking is unavailable on static hosting. Send your filled request directly so we can confirm your slot:'
+          'Your slot is not booked until you send your details below to Dt. Soumik Agasti.'
         )
       );
 
@@ -479,16 +404,16 @@
       actionsRow.style.cssText = 'display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;';
 
       const mailLink = document.createElement('a');
-      mailLink.className = 'btn btn-primary';
+      mailLink.className = 'btn btn--primary btn--sm';
       mailLink.href = mailHref;
-      mailLink.textContent = 'Send via Email';
+      mailLink.textContent = 'Send Request via Email';
 
       const waLink = document.createElement('a');
-      waLink.className = 'btn btn-outline';
+      waLink.className = 'btn btn--outline btn--sm';
       waLink.href = waHref;
       waLink.target = '_blank';
       waLink.rel = 'noopener noreferrer';
-      waLink.textContent = 'Send via WhatsApp';
+      waLink.textContent = 'Send Request via WhatsApp';
 
       actionsRow.appendChild(mailLink);
       actionsRow.appendChild(waLink);
