@@ -330,9 +330,26 @@
       waLink.rel = 'noopener noreferrer';
       waLink.textContent = 'Send Request via WhatsApp';
 
+      const copyBtn = document.createElement('button');
+      copyBtn.type = 'button';
+      copyBtn.className = 'btn btn--outline btn--sm';
+      copyBtn.textContent = 'Copy Details';
+      copyBtn.addEventListener('click', () => {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(details).then(() => {
+            copyBtn.textContent = 'Copied!';
+            setTimeout(() => {
+              copyBtn.textContent = 'Copy Details';
+            }, 2200);
+          });
+        }
+      });
+
       actionsRow.appendChild(mailLink);
       actionsRow.appendChild(waLink);
+      actionsRow.appendChild(copyBtn);
       alertBox.appendChild(actionsRow);
+      alertBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
     renderSubServices();
