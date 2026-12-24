@@ -247,7 +247,7 @@
       } catch {
         renderSlots(DEFAULT_SLOTS.map((time) => ({ time, available: true })));
         if (slotStatusNote) {
-          slotStatusNote.textContent = 'Live slot verification requires the REVERA booking server (node server.js).';
+          slotStatusNote.textContent = 'Select your preferred date and time slot (10:00 AM – 7:00 PM IST).';
         }
       }
     }
@@ -412,6 +412,11 @@
           })
         });
 
+        if (res.status === 404 || res.status === 405) {
+          showStaticBookingFallback();
+          return;
+        }
+
         const data = await res.json().catch(() => ({}));
         if (!res.ok) {
           if (res.status === 409) {
@@ -427,7 +432,7 @@
         goToStep(1);
         showSuccessNotice('Thank you! Your Discovery Call request has been submitted.');
       } catch {
-        showErrorAlert('Booking could not be reserved because the booking server is offline. Please run the Node server (`npm start`) or contact us directly.');
+        showStaticBookingFallback();
       } finally {
         if (submitBtn) {
           submitBtn.disabled = false;
@@ -435,6 +440,60 @@
         }
       }
     });
+
+    function showStaticBookingFallback() {
+      if (!alertBox) return;
+      const details = [
+        `Discovery Call Request — REVERA Metabolic Health`,
+        `Full Name: ${state.fullName}`,
+        `Phone: ${state.phone}`,
+        `Email: ${state.email}`,
+        `Age: ${state.age}`,
+        `Gender: ${state.gender}`,
+        `Category: ${state.category}`,
+        `Service: ${state.subService}`,
+        `Preferred Date: ${state.date}`,
+        `Preferred Time Slot: ${state.timeSlot}`,
+        `Concern: ${state.concern || 'Not specified'}`
+      ].join('\n');
+
+      const mailHref = `mailto:reverametabolichealth@gmail.com?subject=${encodeURIComponent(
+        `Discovery Call Request: ${state.fullName} (${state.date} ${state.timeSlot})`
+      )}&body=${encodeURIComponent(details)}`;
+      const waHref = `https://wa.me/917750916169?text=${encodeURIComponent(details)}`;
+
+      alertBox.className = 'form-status-banner is-error js-bk-alert';
+      alertBox.style.display = 'block';
+      alertBox.textContent = '';
+
+      const titleStrong = document.createElement('strong');
+      titleStrong.textContent = 'Slot not reserved yet: ';
+      alertBox.appendChild(titleStrong);
+      alertBox.appendChild(
+        document.createTextNode(
+          'Automatic server booking is unavailable on static hosting. Send your filled request directly so we can confirm your slot:'
+        )
+      );
+
+      const actionsRow = document.createElement('div');
+      actionsRow.style.cssText = 'display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;';
+
+      const mailLink = document.createElement('a');
+      mailLink.className = 'btn btn-primary';
+      mailLink.href = mailHref;
+      mailLink.textContent = 'Send via Email';
+
+      const waLink = document.createElement('a');
+      waLink.className = 'btn btn-outline';
+      waLink.href = waHref;
+      waLink.target = '_blank';
+      waLink.rel = 'noopener noreferrer';
+      waLink.textContent = 'Send via WhatsApp';
+
+      actionsRow.appendChild(mailLink);
+      actionsRow.appendChild(waLink);
+      alertBox.appendChild(actionsRow);
+    }
 
     wizard.querySelector('.js-booking-reset')?.addEventListener('click', () => {
       resetWizardForm();
