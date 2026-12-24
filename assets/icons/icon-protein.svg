@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke="#091F26" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-  <!-- Outlined Icon: Protein (Molecular Amino Hex & Bond) -->
-  <polygon points="16,5 24,9.5 24,18.5 16,23 8,18.5 8,9.5"/>
-  <circle cx="16" cy="14" r="3.2" stroke="#1D738B"/>
-  <path d="M16 23V27M24 18.5L27 20.2M8 18.5L5 20.2"/>
-  <circle cx="16" cy="5" r="1.4" fill="#D33B52" stroke="none"/>
-</svg>

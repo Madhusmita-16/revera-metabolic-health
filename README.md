@@ -18,7 +18,6 @@ revera-website/
 ├── privacy-policy.html          # Privacy Policy
 ├── terms-and-conditions.html    # Terms & Conditions
 ├── disclaimer.html              # Disclaimer
-├── legal.html                   # Combined legal notices
 ├── css/
 │   ├── style.css                # Brand palette, typography tokens, container & base grids
 │   ├── components.css           # Header, hero semicircle, cards, calculators, booking wizard, carousel, footer

@@ -53,14 +53,6 @@
     return `${yyyy}-${mm}-${dd}`;
   }
 
-  function escapeHTML(str) {
-    return String(str || '')
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
-  }
-
   function initDiscoveryWizard(wizard) {
     const state = {
       step: 1,
@@ -74,7 +66,6 @@
       concern: '',
       date: todayISO(),
       timeSlot: '',
-      consultationMode: 'Google Meet',
       privacyConsent: false
     };
 
@@ -90,14 +81,7 @@
     const subGrid = wizard.querySelector('.js-subservice-grid');
     const slotGrid = wizard.querySelector('.js-slot-grid');
     const slotStatusNote = wizard.querySelector('.js-slot-status-note');
-    const submitBtn = wizard.querySelector('.js-bk-submit');
     const alertBox = wizard.querySelector('.js-bk-alert');
-
-    const section = wizard.closest('.booking-shell') || document;
-    const sumService = section.querySelector('.js-sum-service');
-    const sumDatetime = section.querySelector('.js-sum-datetime');
-    const sumMode = section.querySelector('.js-sum-mode');
-    const successSummary = wizard.querySelector('.js-bk-success-summary');
 
     if (dateIn) {
       dateIn.min = state.date;
@@ -117,48 +101,6 @@
       }
     }
 
-    function showErrorAlert(msg) {
-      if (alertBox) {
-        alertBox.textContent = msg;
-        alertBox.className = 'form-status-banner is-error js-bk-alert';
-        alertBox.style.display = 'block';
-      }
-    }
-
-    function showSuccessNotice(msg) {
-      if (alertBox) {
-        alertBox.textContent = msg;
-        alertBox.className = 'form-status-banner is-success js-bk-alert';
-        alertBox.style.display = 'block';
-      }
-    }
-
-    function resetWizardForm() {
-      wizard.reset();
-      state.timeSlot = '';
-      state.date = todayISO();
-      if (dateIn) dateIn.value = state.date;
-      state.category = 'Clinical Nutrition & Lifestyle Management';
-      wizard.querySelectorAll('.js-bk-category').forEach((c, idx) => c.classList.toggle('is-selected', idx === 0));
-      renderSubServices();
-      loadAvailability(state.date);
-      updateSummary();
-    }
-
-    function updateSummary() {
-      if (sumService) {
-        sumService.textContent = state.subService
-          ? `${state.category} — ${state.subService}`
-          : state.category;
-      }
-      if (sumDatetime) {
-        sumDatetime.textContent = `${state.date || 'Select date'} | ${state.timeSlot || 'Select time slot'}`;
-      }
-      if (sumMode) {
-        sumMode.textContent = state.consultationMode;
-      }
-    }
-
     function goToStep(stepNum) {
       state.step = stepNum;
       clearAlert();
@@ -168,7 +110,7 @@
       wizard.querySelectorAll('[data-step-dot]').forEach((dot) => {
         const idx = Number(dot.dataset.stepDot);
         dot.classList.toggle('is-active', idx === stepNum);
-        dot.classList.toggle('is-done', idx < stepNum && stepNum <= 5);
+        dot.classList.toggle('is-done', idx < stepNum && stepNum <= 4);
       });
     }
 
@@ -189,41 +131,31 @@
           state.subService = item;
           setError('subService', '');
           renderSubServices();
-          updateSummary();
         });
         subGrid.appendChild(btn);
       });
-      updateSummary();
     }
 
-    function renderSlots(slots) {
+    function renderSlots() {
       if (!slotGrid) return;
       slotGrid.innerHTML = '';
-      slots.forEach(({ time, available }) => {
+      DEFAULT_SLOTS.forEach((time) => {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'slot-btn' + (state.timeSlot === time && available ? ' is-selected' : '');
-        btn.textContent = available ? time : `${time} (Booked)`;
-        btn.disabled = !available;
-        if (available) {
-          btn.addEventListener('click', () => {
-            state.timeSlot = time;
-            setError('timeSlot', '');
-            renderSlots(slots);
-            updateSummary();
-          });
-        }
+        btn.className = 'slot-btn' + (state.timeSlot === time ? ' is-selected' : '');
+        btn.textContent = time;
+        btn.addEventListener('click', () => {
+          state.timeSlot = time;
+          setError('timeSlot', '');
+          renderSlots();
+        });
         slotGrid.appendChild(btn);
       });
-      if (state.timeSlot && !slots.some((s) => s.time === state.timeSlot && s.available)) {
-        state.timeSlot = '';
-        updateSummary();
-      }
     }
 
     function loadAvailability(dateStr) {
       if (!dateStr) return;
-      renderSlots(DEFAULT_SLOTS.map((time) => ({ time, available: true })));
+      renderSlots();
       if (slotStatusNote) {
         slotStatusNote.textContent = `Select your preferred time slot on ${dateStr} (10:00 AM – 7:00 PM IST).`;
       }
@@ -239,22 +171,11 @@
       });
     });
 
-    wizard.querySelectorAll('.js-bk-mode').forEach((card) => {
-      card.addEventListener('click', () => {
-        wizard.querySelectorAll('.js-bk-mode').forEach((c) => c.classList.remove('is-selected'));
-        card.classList.add('is-selected');
-        state.consultationMode = card.dataset.mode;
-        setError('consultationMode', '');
-        updateSummary();
-      });
-    });
-
     if (dateIn) {
       dateIn.addEventListener('change', () => {
         state.date = dateIn.value;
         state.timeSlot = '';
         setError('date', '');
-        updateSummary();
         loadAvailability(state.date);
       });
     }
@@ -267,11 +188,7 @@
       state.age = (ageIn?.value || '').trim();
       state.gender = (genderIn?.value || '').trim();
 
-      setError('fullName', '');
-      setError('phone', '');
-      setError('email', '');
-      setError('age', '');
-      setError('gender', '');
+      ['fullName', 'phone', 'email', 'age', 'gender'].forEach((k) => setError(k, ''));
 
       if (state.fullName.length < 2) {
         setError('fullName', 'Please enter your full name.');
@@ -323,9 +240,7 @@
       state.date = dateIn?.value || '';
       state.privacyConsent = Boolean(consentIn?.checked);
 
-      setError('date', '');
-      setError('timeSlot', '');
-      setError('privacyConsent', '');
+      ['date', 'timeSlot', 'privacyConsent'].forEach((k) => setError(k, ''));
 
       if (!state.date || state.date < todayISO()) {
         setError('date', 'Please select today or a valid future date.');
@@ -369,7 +284,7 @@
     function showBookingSendOptions() {
       if (!alertBox) return;
       const details = [
-        `Discovery Call Request — REVERA Metabolic Health`,
+        'Discovery Call Request — REVERA Metabolic Health',
         `Full Name: ${state.fullName}`,
         `Phone: ${state.phone}`,
         `Email: ${state.email}`,
@@ -420,14 +335,8 @@
       alertBox.appendChild(actionsRow);
     }
 
-    wizard.querySelector('.js-booking-reset')?.addEventListener('click', () => {
-      resetWizardForm();
-      goToStep(1);
-    });
-
     renderSubServices();
     loadAvailability(state.date);
-    updateSummary();
   }
 
   document.addEventListener('DOMContentLoaded', () => {

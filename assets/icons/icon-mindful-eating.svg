@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke="#091F26" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-  <!-- Outlined Icon: Mindful Eating (Balanced Bowl & Calm Pulse) -->
-  <path d="M5.5 16.5H26.5C26 22 21.8 25.5 16 25.5C10.2 25.5 6 22 5.5 16.5Z"/>
-  <path d="M11 25.5H21"/>
-  <path d="M11 12C11 9.8 13.5 9.8 13.5 7.5" stroke="#1D738B"/>
-  <path d="M16 12.5C16 10 18.5 10 18.5 7.2" stroke="#1D738B"/>
-  <circle cx="21.5" cy="10.5" r="1.4" fill="#D33B52" stroke="none"/>
-</svg>

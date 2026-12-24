@@ -1,9 +1,9 @@
 /**
  * REVERA METABOLIC HEALTH — Interactive Controls
  * - Expandable service overview cards
+ * - Interactive card deck
  * - Testimonials horizontal carousel & enlarged result lightbox
- * - Contact Form validation & direct Email/WhatsApp inquiry handoff
- * - FAQ accordion, About Coach preview editor & interactive card deck
+ * - FAQ accordion
  */
 (function () {
   'use strict';
@@ -186,87 +186,6 @@
     });
   }
 
-  function initContactForms() {
-    document.querySelectorAll('.js-contact-form').forEach((form) => {
-      const nameIn = form.querySelector('[name="fullName"]');
-      const emailIn = form.querySelector('[name="email"]');
-      const phoneIn = form.querySelector('[name="phone"]');
-      const subjectIn = form.querySelector('[name="subject"]');
-      const messageIn = form.querySelector('[name="message"]');
-      const consentIn = form.querySelector('[name="privacyConsent"]');
-      const statusEl = form.querySelector('.js-contact-status');
-
-      function setErr(field, msg) {
-        const el = form.querySelector(`[data-ct-err="${field}"]`);
-        if (el) el.textContent = msg || '';
-      }
-
-      form.addEventListener('submit', (e) => {
-        e.preventDefault();
-        if (statusEl) {
-          statusEl.className = 'form-status-banner js-contact-status';
-          statusEl.textContent = '';
-        }
-
-        const fullName = (nameIn?.value || '').trim();
-        const email = (emailIn?.value || '').trim();
-        const phone = (phoneIn?.value || '').trim();
-        const subject = (subjectIn?.value || '').trim();
-        const message = (messageIn?.value || '').trim();
-        const privacyConsent = Boolean(consentIn?.checked);
-
-        ['fullName', 'email', 'phone', 'subject', 'message', 'privacyConsent'].forEach((k) => setErr(k, ''));
-
-        let ok = true;
-        if (fullName.length < 2) {
-          setErr('fullName', 'Full name is required.');
-          ok = false;
-        }
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-          setErr('email', 'Please enter a valid email address.');
-          ok = false;
-        }
-        if (phone.replace(/\D/g, '').length < 8) {
-          setErr('phone', 'Please enter a valid phone number.');
-          ok = false;
-        }
-        if (!subject) {
-          setErr('subject', 'Please select a subject.');
-          ok = false;
-        }
-        if (message.length < 5) {
-          setErr('message', 'Please enter your message.');
-          ok = false;
-        }
-        if (!privacyConsent) {
-          setErr('privacyConsent', 'Please confirm privacy consent before sending.');
-          ok = false;
-        }
-        if (!ok) return;
-
-        const details = [
-          `Website Contact Inquiry — REVERA Metabolic Health`,
-          `Full Name: ${fullName}`,
-          `Email: ${email}`,
-          `Phone: ${phone}`,
-          `Subject: ${subject}`,
-          `Message: ${message}`
-        ].join('\n');
-
-        const mailHref = `mailto:reverametabolichealth@gmail.com?subject=${encodeURIComponent(
-          `REVERA Contact Inquiry: ${subject}`
-        )}&body=${encodeURIComponent(details)}`;
-
-        if (statusEl) {
-          statusEl.textContent = `Opening your email client to send your inquiry, ${fullName}...`;
-          statusEl.classList.add('is-success');
-        }
-        window.location.href = mailHref;
-        form.reset();
-      });
-    });
-  }
-
   function initFaqAccordions() {
     document.querySelectorAll('[data-faq]').forEach((list) => {
       list.querySelectorAll('.faq-item').forEach((item) => {
@@ -278,28 +197,6 @@
           trigger.setAttribute('aria-expanded', String(open));
           if (icon) icon.textContent = open ? '−' : '+';
         });
-      });
-    });
-  }
-
-  function initProfileEditor() {
-    const form = document.querySelector('.js-profile-editor');
-    if (!form) return;
-    const fields = [
-      ['#edit-name', '#profile-display-name'],
-      ['#edit-designation', '#profile-designation'],
-      ['#edit-qual', '#profile-qual'],
-      ['#edit-cert', '#profile-cert'],
-      ['#edit-exp', '#profile-exp'],
-      ['#edit-spec', '#profile-spec']
-    ];
-    form.addEventListener('input', () => {
-      fields.forEach(([inSel, outSel]) => {
-        const input = form.querySelector(inSel);
-        const output = document.querySelector(outSel);
-        if (input && output && input.value.trim()) {
-          output.textContent = input.value.trim();
-        }
       });
     });
   }
@@ -365,8 +262,6 @@
     initCardDeck();
     initTestimonialCarousel();
     initResultLightbox();
-    initContactForms();
     initFaqAccordions();
-    initProfileEditor();
   });
 })();
