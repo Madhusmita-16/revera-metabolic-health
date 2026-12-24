@@ -1,0 +1,331 @@
+/* ==========================================================================
+   REVERA METABOLIC HEALTH — RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+
+/* Large Displays, Ultrawide Monitors & TVs */
+@media (min-width: 1800px) {
+  html {
+    font-size: 18px;
+  }
+
+  .hero {
+    min-height: clamp(640px, 76vh, 840px);
+  }
+
+  .hero-semicircle {
+    transform: translateY(-50%) scale(1.12);
+    transform-origin: right center;
+  }
+}
+
+@media (max-width: 1120px) {
+  .nav-links {
+    display: none;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .calc-tabs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .service-subgrid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hero-semicircle {
+    transform: translateY(-50%) scale(0.82);
+    transform-origin: right center;
+  }
+}
+
+@media (max-width: 960px) {
+  .hero__grid,
+  .section-head-split,
+  #booking .section-head-split,
+  .why-revera-grid,
+  .coach-split,
+  .service-category-header,
+  .calc-panel.is-active,
+  .booking-shell,
+  .detail-split {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    display: block;
+    min-height: auto;
+    padding-bottom: 2.25rem;
+  }
+
+  .hero__bg-reflect::after {
+    background: linear-gradient(
+      180deg,
+      rgba(245, 242, 233, 0.90) 0%,
+      rgba(245, 242, 233, 0.72) 55%,
+      rgba(245, 242, 233, 0.45) 100%
+    );
+  }
+
+  .hero__content {
+    max-width: 100%;
+  }
+
+  /* Native Mobile-App Horizontal Story Strip on Tablet & Phone (zero edge clipping) */
+  .hero-semicircle {
+    position: relative;
+    right: auto;
+    top: auto;
+    left: auto;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    margin: 1.75rem 0 0;
+    padding: 0.5rem var(--container-pad) 0.5rem;
+    transform: none !important;
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .hero-semicircle::-webkit-scrollbar {
+    display: none;
+  }
+
+  .hero-arc-svg,
+  .hero-arc-flash {
+    display: none;
+  }
+
+  .hero-arc-node,
+  .hero-arc-node[data-arc-slot] {
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    transform: none !important;
+    flex: 0 0 74px;
+    width: 74px !important;
+    height: 74px !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    scroll-snap-align: center;
+    filter: grayscale(40%) !important;
+    box-shadow: var(--shadow-sm) !important;
+    transition: transform 240ms ease, filter 300ms ease, box-shadow 300ms ease !important;
+  }
+
+  .hero-arc-node[data-arc-slot="0"] {
+    flex: 0 0 74px;
+    width: 74px !important;
+    height: 74px !important;
+    transform: scale(1.1) !important;
+    filter: grayscale(0%) saturate(1.15) !important;
+    border: 3px solid var(--color-white) !important;
+    box-shadow: 0 0 0 3px var(--color-ocean), 0 10px 24px rgba(18, 42, 73, 0.22) !important;
+  }
+
+  .about-pillars-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-cycle-card img {
+    max-width: 260px;
+  }
+
+  .service-category-media {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .testimonial-card {
+    flex: 0 0 calc((100% - 1.25rem) / 2);
+  }
+}
+
+@media (max-width: 768px) {
+  .atmosphere-orb,
+  .ambient-nodes-svg {
+    display: none;
+  }
+
+  .pillar-card::before,
+  .service-subcard::before,
+  .btn::before {
+    display: none;
+  }
+
+  .site-header.is-scrolled {
+    background-color: rgba(255, 255, 255, 0.94);
+    backdrop-filter: none;
+  }
+
+  /* 3-Button Mobile Format for Calculators + Unfold Trigger */
+  .calc-tabs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.45rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .calc-tab {
+    padding: 0.66rem 0.35rem;
+    font-size: 0.76rem;
+    line-height: 1.2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    white-space: normal;
+  }
+
+  .calc-hub:not(.is-tabs-expanded) .calc-tab--extra {
+    display: none;
+  }
+
+  .calc-hub.is-tabs-expanded .calc-tab--extra {
+    display: flex;
+    animation: panelFadeSlide 280ms var(--ease-smooth);
+  }
+
+  .calc-tabs-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 0.62rem 1rem;
+    margin-bottom: 1.35rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--navy-20);
+    background-color: var(--color-mist);
+    color: var(--color-navy);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color var(--t-fast) ease, color var(--t-fast) ease;
+  }
+
+  .calc-tabs-toggle:hover {
+    background-color: var(--color-navy);
+    color: var(--color-white);
+  }
+}
+
+@media (max-width: 720px) {
+  .hero__trust-row,
+  .coach-bio-grid,
+  .service-subgrid-3,
+  .service-subgrid-2,
+  .form-grid,
+  .choice-grid,
+  .subservice-grid,
+  .mode-grid,
+  .calc-stat-row {
+    grid-template-columns: 1fr;
+  }
+
+  .slot-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .testimonial-card {
+    flex: 0 0 100%;
+  }
+
+  .step-dot__label {
+    display: none;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .btn {
+    white-space: normal;
+    line-height: 1.3;
+    padding: 0.78rem 1.15rem;
+    max-width: 100%;
+  }
+
+  .calc-actions {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .calc-actions .btn {
+    width: 100%;
+  }
+
+  .service-subcard__actions {
+    flex-wrap: wrap;
+    gap: 0.55rem 0.85rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .nav-actions .btn {
+    display: none;
+  }
+
+  .brand-lockup__name {
+    font-size: 1.16rem;
+  }
+
+  .why-revera-grid,
+  .service-category-card,
+  .calc-hub,
+  .contact-info-card,
+  .booking-card {
+    padding: 1.25rem 1rem;
+  }
+
+  .hero__ctas {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .why-deck-wrap {
+    padding-right: 22px;
+    padding-bottom: 16px;
+  }
+
+  .card-deck__stage {
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .card-deck__card[data-pos="1"] {
+    transform: translate3d(7px, 5px, 0) rotate(2deg) scale(0.965);
+  }
+
+  .card-deck__card[data-pos="2"] {
+    transform: translate3d(13px, 10px, 0) rotate(3.8deg) scale(0.93);
+  }
+
+  .card-deck__card[data-pos="3"] {
+    transform: translate3d(18px, 14px, 0) rotate(5.2deg) scale(0.895);
+  }
+
+  .coach-photo-counter {
+    left: 0.65rem;
+    bottom: 0.65rem;
+    padding: 0.5rem 0.72rem;
+    gap: 0.55rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .slot-grid {
+    grid-template-columns: 1fr;
+  }
+}

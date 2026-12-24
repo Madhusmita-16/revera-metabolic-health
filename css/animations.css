@@ -1,0 +1,328 @@
+/* ==========================================================================
+   REVERA METABOLIC HEALTH — TEXT ANIMATIONS & SECTION MOTION GRAPHICS
+   Refined editorial motion across every section; honours prefers-reduced-motion.
+   ========================================================================== */
+
+@keyframes reveraSlowSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes reveraSlowSpinReverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes botanicalSway {
+  0%, 100% { transform: rotate(-1.5deg) translateY(0px); }
+  50% { transform: rotate(2deg) translateY(-6px); }
+}
+
+@keyframes gentleFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes pulseBeacon {
+  0% { box-shadow: 0 0 0 0 rgba(120, 133, 104, 0.55); }
+  70% { box-shadow: 0 0 0 9px rgba(120, 133, 104, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(120, 133, 104, 0); }
+}
+
+@keyframes waveDashFlow {
+  from { stroke-dashoffset: 240; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes panelFadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes meshDrift {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(24px, -18px, 0) scale(1.06); }
+}
+
+@keyframes nodePulse {
+  0%, 100% { opacity: 0.45; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.22); }
+}
+
+@keyframes metricPop {
+  0% { opacity: 0.65; transform: translateY(4px) scale(0.97); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes modalZoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes arcBeamSweep {
+  0% { stroke-dashoffset: 540; }
+  100% { stroke-dashoffset: -120; }
+}
+
+@keyframes arcFlashBurst {
+  0% { opacity: 0.35; transform: translate(-50%, -50%) scale(0.85); }
+  35% { opacity: 0.98; transform: translate(-50%, -50%) scale(1.16); }
+  100% { opacity: 0.45; transform: translate(-50%, -50%) scale(1); }
+}
+
+@keyframes nodeSheenFlash {
+  0% { transform: translateX(-130%); }
+  100% { transform: translateX(140%); }
+}
+
+/* Scroll Progress Bar */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--color-navy), var(--color-ocean), var(--color-olive));
+  z-index: 1100;
+  transition: width 80ms linear;
+}
+
+/* Word-by-word Masked Text Reveal */
+.text-animate .word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.text-animate .word-inner {
+  display: inline-block;
+  transform: translateY(108%);
+  opacity: 0;
+  transition:
+    transform 1050ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 900ms ease;
+  transition-delay: var(--word-delay, 0ms);
+}
+
+.text-animate.is-visible .word-inner {
+  transform: translateY(0%);
+  opacity: 1;
+}
+
+/* Eyebrow Line-Draw Animation */
+.eyebrow::before {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 520ms cubic-bezier(0.16, 1, 0.3, 1) 80ms;
+}
+
+.is-visible .eyebrow::before,
+.eyebrow.is-visible::before {
+  transform: scaleX(1);
+}
+
+/* Precision Rule Draw */
+.precision-rule__line {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1) 180ms;
+}
+
+.is-visible .precision-rule__line {
+  transform: scaleX(1);
+}
+
+/* Directional Reveal Classes */
+.reveal-up {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 850ms var(--ease-smooth), transform 850ms var(--ease-smooth);
+}
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-24px);
+  transition: opacity 850ms var(--ease-smooth), transform 850ms var(--ease-smooth);
+}
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(24px);
+  transition: opacity 850ms var(--ease-smooth), transform 850ms var(--ease-smooth);
+}
+
+.reveal-scale {
+  opacity: 0;
+  transform: scale(0.95);
+  transition: opacity 880ms var(--ease-smooth), transform 880ms var(--ease-smooth);
+}
+
+.reveal-up.is-visible,
+.reveal-left.is-visible,
+.reveal-right.is-visible,
+.reveal-scale.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Staggered Grid / List Children */
+.stagger-children > * {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 520ms cubic-bezier(0.16, 1, 0.3, 1), transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--stagger-delay, 0ms);
+}
+
+.stagger-children.is-visible > * {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Continuous Subtle Motion Graphics */
+.botanical-accent--hero,
+.botanical-accent--corner {
+  animation: botanicalSway 8s ease-in-out infinite;
+  transform-origin: bottom left;
+}
+
+.motion-float {
+  animation: gentleFloat 6.5s ease-in-out infinite;
+}
+
+.revera-orbit-ring {
+  animation: reveraSlowSpin 28s linear infinite;
+}
+
+.revera-orbit-ring--reverse {
+  animation: reveraSlowSpinReverse 38s linear infinite;
+}
+
+.cycle-orbit-svg {
+  animation: reveraSlowSpin 42s linear infinite;
+}
+
+.motion-wave-path {
+  stroke-dasharray: 12 8;
+  animation: waveDashFlow 14s linear infinite;
+}
+
+.live-beacon-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--color-olive);
+  animation: pulseBeacon 2.4s ease-out infinite;
+  flex-shrink: 0;
+}
+
+.calc-panel.is-active,
+.booking-pane.is-active {
+  animation: panelFadeSlide 340ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.atmosphere-orb {
+  animation: meshDrift 18s ease-in-out infinite alternate;
+}
+
+.svg-draw-path {
+  stroke-dasharray: 420;
+  stroke-dashoffset: 420;
+  transition: stroke-dashoffset 1.3s var(--ease-smooth);
+}
+
+.is-visible .svg-draw-path,
+.svg-draw-path.is-visible {
+  stroke-dashoffset: 0;
+}
+
+.node-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nodePulse 3.6s ease-in-out infinite;
+}
+
+.node-pulse--delay {
+  animation-delay: 1.5s;
+}
+
+.is-metric-updated {
+  animation: metricPop 340ms var(--ease-smooth);
+}
+
+.result-lightbox.is-open .result-lightbox__dialog {
+  animation: modalZoomIn 260ms var(--ease-smooth);
+}
+
+.faq-item.is-open .faq-content__inner {
+  animation: panelFadeSlide 300ms var(--ease-smooth);
+}
+
+.hero-arc-beam-path {
+  stroke-dasharray: 120 520;
+  animation: arcBeamSweep 4.8s linear infinite;
+}
+
+.hero-arc-flash.is-flashing {
+  animation: arcFlashBurst 1.1s var(--ease-smooth);
+}
+
+.hero-arc-node[data-arc-slot="0"]::after {
+  animation: nodeSheenFlash 1.15s var(--ease-smooth) 0.25s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .revera-orbit-ring,
+  .revera-orbit-ring--reverse,
+  .cycle-orbit-svg,
+  .botanical-accent--hero,
+  .botanical-accent--corner,
+  .motion-float,
+  .motion-wave-path,
+  .live-beacon-dot,
+  .atmosphere-orb,
+  .node-pulse,
+  .hero-arc-beam-path,
+  .hero-arc-flash.is-flashing,
+  .hero-arc-node[data-arc-slot="0"]::after,
+  .is-metric-updated,
+  .result-lightbox.is-open .result-lightbox__dialog,
+  .faq-item.is-open .faq-content__inner,
+  .calc-panel.is-active,
+  .booking-pane.is-active {
+    animation: none !important;
+  }
+
+  .text-animate .word-inner,
+  .reveal-up,
+  .reveal-left,
+  .reveal-right,
+  .reveal-scale,
+  .stagger-children > *,
+  .eyebrow::before,
+  .precision-rule__line,
+  .svg-draw-path {
+    opacity: 1 !important;
+    transform: none !important;
+    stroke-dashoffset: 0 !important;
+    transition: none !important;
+  }
+}

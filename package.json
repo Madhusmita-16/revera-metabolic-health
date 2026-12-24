@@ -1,0 +1,16 @@
+{
+  "name": "revera-metabolic-health-website",
+  "version": "1.0.0",
+  "description": "REVERA Metabolic Health website and Discovery Call booking server",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "build": "node scripts/build-dist.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "nodemailer": "^11.1.0"
+  }
+}

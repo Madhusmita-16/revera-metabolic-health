@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Know Your Numbers: 6 Health &amp; Nutrition Calculators | REVERA – Metabolic Health</title>
+  <meta name="description" content="Explore REVERA's BMI, BMR, Daily Calorie, Macronutrient, Waist-to-Height Ratio, and Ideal Weight Reference calculators.">
+  <link rel="canonical" href="https://reverametabolichealth.com/calculators.html">
+  <link rel="icon" type="image/png" href="assets/icons/revera-emblem.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/visual-system.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="calculators">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <header class="site-header" id="site-header">
+    <div class="container nav-bar">
+      <a href="index.html" class="brand-lockup" aria-label="REVERA Metabolic Health Home">
+        <img src="assets/icons/revera-emblem.png" alt="REVERA Logo" class="brand-lockup__emblem" width="42" height="42">
+        <span class="brand-lockup__text"><span class="brand-lockup__name">REVERA</span><span class="brand-lockup__sub">Metabolic Health</span></span>
+      </a>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="index.html#coach" class="nav-link">Meet Your Coach</a></li>
+          <li><a href="services.html" class="nav-link">Services</a></li>
+          <li><a href="calculators.html" class="nav-link is-active">Know Your Numbers</a></li>
+          <li><a href="testimonials.html" class="nav-link">Testimonials</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <a href="contact.html#booking" class="btn btn--primary btn--sm">Book a Free Call</a>
+        <button type="button" class="nav-toggle js-nav-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobile-nav-drawer" aria-hidden="true">
+    <ul class="mobile-drawer__list">
+      <li><a href="index.html" class="mobile-drawer__link">Home</a></li>
+      <li><a href="about.html" class="mobile-drawer__link">About</a></li>
+      <li><a href="index.html#coach" class="mobile-drawer__link">Meet Your Coach</a></li>
+      <li><a href="services.html" class="mobile-drawer__link">Services</a></li>
+      <li><a href="calculators.html" class="mobile-drawer__link is-active">Know Your Numbers</a></li>
+      <li><a href="testimonials.html" class="mobile-drawer__link">Testimonials</a></li>
+      <li><a href="contact.html" class="mobile-drawer__link">Contact</a></li>
+    </ul>
+    <a href="contact.html#booking" class="btn btn--primary btn--lg" style="width:100%;">Book a Free Call</a>
+  </div>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span>Know Your Numbers</span></nav>
+        <p class="eyebrow eyebrow--mist">Interactive Health Dashboard</p>
+        <h1 class="h1-page text-animate" style="margin-top:0.65rem;max-width:22ch;">Know Your Numbers. Understand Your Health.</h1>
+        <p class="lead" style="margin-top:1rem;">
+          Explore useful health and nutrition calculators to better understand selected indicators of your body composition and nutritional requirements.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section--mist">
+      <div class="container">
+        <div class="calc-hub" data-calc-hub>
+          <div class="calc-tabs" role="tablist" aria-label="REVERA Metabolic &amp; Nutrition Calculators">
+            <button type="button" class="calc-tab is-active" role="tab" aria-selected="true" data-calc-tab="bmi" id="bmi">1. BMI</button>
+            <button type="button" class="calc-tab" role="tab" aria-selected="false" data-calc-tab="bmr" id="bmr">2. BMR</button>
+            <button type="button" class="calc-tab" role="tab" aria-selected="false" data-calc-tab="calories" id="calories">3. Daily Calories</button>
+            <button type="button" class="calc-tab calc-tab--extra" role="tab" aria-selected="false" data-calc-tab="macros" id="macros">4. Macronutrients</button>
+            <button type="button" class="calc-tab calc-tab--extra" role="tab" aria-selected="false" data-calc-tab="whtr" id="whtr">5. Waist-to-Height</button>
+            <button type="button" class="calc-tab calc-tab--extra" role="tab" aria-selected="false" data-calc-tab="ideal-weight" id="ideal-weight">6. Ideal Weight</button>
+          </div>
+          <button type="button" class="calc-tabs-toggle js-calc-tabs-toggle" aria-expanded="false">More Calculators +</button>
+
+          <!-- 1. BMI -->
+          <div class="calc-panel is-active" data-calc-panel="bmi">
+            <form class="calc-form-card js-bmi-form" novalidate>
+              <h2 class="h3-card" style="margin-bottom:0.35rem;">BMI Calculator</h2>
+              <p class="muted" style="font-size:0.88rem;margin-bottom:1.15rem;">Weight-to-height screening tool for adult categories.</p>
+              <div class="form-grid">
+                <div class="form-field"><label class="form-label" for="bmi-height">Height (cm)</label><input class="form-input" id="bmi-height" type="number" min="100" max="250" step="0.1" value="170" required><span class="form-error" data-err="bmi-height"></span></div>
+                <div class="form-field"><label class="form-label" for="bmi-weight">Weight (kg)</label><input class="form-input" id="bmi-weight" type="number" min="25" max="250" step="0.1" value="70" required><span class="form-error" data-err="bmi-weight"></span></div>
+              </div>
+              <div class="calc-actions"><button type="submit" class="btn btn--primary btn--sm">Calculate BMI</button><button type="button" class="btn btn--outline btn--sm js-bmi-reset">Reset</button></div>
+            </form>
+            <div class="calc-output" aria-live="polite">
+              <div><p class="form-label">Calculated Adult BMI</p><p class="calc-metric-big" data-bmi-value>24.2</p></div>
+              <span class="calc-status-tag" data-bmi-category>Normal Weight</span>
+              <div><div class="bmi-meter"><div class="bmi-meter__marker" data-bmi-marker style="left:46%;"></div></div><div class="bmi-scale-labels"><span>&lt; 18.5</span><span>18.5 – 24.9</span><span>25 – 29.9</span><span>30+</span></div></div>
+              <p class="muted" style="font-size:0.9rem;" data-bmi-note></p>
+            </div>
+          </div>
+
+          <!-- 2. BMR -->
+          <div class="calc-panel" data-calc-panel="bmr">
+            <form class="calc-form-card js-bmr-form" novalidate>
+              <h2 class="h3-card" style="margin-bottom:0.35rem;">Basal Metabolic Rate (BMR) Calculator</h2>
+              <p class="muted" style="font-size:0.88rem;margin-bottom:1.15rem;">Mifflin-St Jeor resting energy expenditure estimate.</p>
+              <div class="form-grid">
+                <div class="form-field"><label class="form-label" for="bmr-age">Age (Years)</label><input class="form-input" id="bmr-age" type="number" min="18" max="100" value="32" required><span class="form-error" data-err="bmr-age"></span></div>
+                <div class="form-field"><label class="form-label" for="bmr-sex">Gender</label><select class="form-select" id="bmr-sex"><option value="female" selected>Female</option><option value="male">Male</option></select></div>
+                <div class="form-field"><label class="form-label" for="bmr-height">Height (cm)</label><input class="form-input" id="bmr-height" type="number" min="100" max="250" step="0.1" value="165" required><span class="form-error" data-err="bmr-height"></span></div>
+                <div class="form-field"><label class="form-label" for="bmr-weight">Weight (kg)</label><input class="form-input" id="bmr-weight" type="number" min="25" max="250" step="0.1" value="64" required><span class="form-error" data-err="bmr-weight"></span></div>
+              </div>
+              <div class="calc-actions"><button type="submit" class="btn btn--primary btn--sm">Calculate BMR</button><button type="button" class="btn btn--outline btn--sm js-bmr-reset">Reset</button></div>
+            </form>
+            <div class="calc-output" aria-live="polite">
+              <div><p class="form-label">Estimated Basal Metabolic Rate</p><p class="calc-metric-big" data-bmr-value>1,365 kcal/day</p></div>
+              <div class="calc-stat-tile"><p class="calc-stat-tile__label">Hourly Resting Burn</p><p class="calc-stat-tile__val" data-bmr-hourly>56.9 kcal/hr</p></div>
+              <p class="muted" style="font-size:0.9rem;" data-bmr-note></p>
+            </div>
+          </div>
+
+          <!-- 3. Daily Calories -->
+          <div class="calc-panel" data-calc-panel="calories">
+            <form class="calc-form-card js-calorie-form" novalidate>
+              <h2 class="h3-card" style="margin-bottom:0.35rem;">Daily Calorie Calculator</h2>
+              <p class="muted" style="font-size:0.88rem;margin-bottom:1.15rem;">Estimates daily maintenance energy based on activity level.</p>
+              <div class="form-grid">
+                <div class="form-field"><label class="form-label" for="cal-age">Age (Years)</label><input class="form-input" id="cal-age" type="number" min="18" max="100" value="32" required><span class="form-error" data-err="cal-age"></span></div>
+                <div class="form-field"><label class="form-label" for="cal-sex">Gender</label><select class="form-select" id="cal-sex"><option value="female" selected>Female</option><option value="male">Male</option></select></div>
+                <div class="form-field"><label class="form-label" for="cal-height">Height (cm)</label><input class="form-input" id="cal-height" type="number" min="100" max="250" step="0.1" value="165" required><span class="form-error" data-err="cal-height"></span></div>
+                <div class="form-field"><label class="form-label" for="cal-weight">Weight (kg)</label><input class="form-input" id="cal-weight" type="number" min="25" max="250" step="0.1" value="64" required><span class="form-error" data-err="cal-weight"></span></div>
+                <div class="form-field form-field--full"><label class="form-label" for="cal-activity">Physical Activity Level</label><select class="form-select" id="cal-activity"><option value="1.2">Sedentary (1.2×)</option><option value="1.375" selected>Lightly Active (1.375×)</option><option value="1.55">Moderately Active (1.55×)</option><option value="1.725">Very Active (1.725×)</option><option value="1.9">Extra Active (1.9×)</option></select></div>
+              </div>
+              <div class="calc-actions"><button type="submit" class="btn btn--primary btn--sm">Estimate Daily Calories</button><button type="button" class="btn btn--outline btn--sm js-cal-reset">Reset</button></div>
+            </form>
+            <div class="calc-output" aria-live="polite">
+              <div><p class="form-label">Estimated Daily Energy Requirement</p><p class="calc-metric-big" data-cal-tdee>1,877 kcal/day</p></div>
+              <span class="calc-status-tag" data-cal-activity-badge>Lightly Active (1.375×)</span>
+              <div class="calc-stat-row">
+                <div class="calc-stat-tile"><p class="calc-stat-tile__label">Resting BMR</p><p class="calc-stat-tile__val" data-cal-bmr>1,365 kcal</p></div>
+                <div class="calc-stat-tile"><p class="calc-stat-tile__label">Moderate Deficit Ref.</p><p class="calc-stat-tile__val" data-cal-mild-loss>1,527 kcal</p></div>
+              </div>
+              <p class="muted" style="font-size:0.9rem;" data-cal-note></p>
+            </div>
+          </div>
+
+          <!-- 4. Macronutrients -->
+          <div class="calc-panel" data-calc-panel="macros">
+            <form class="calc-form-card js-macro-form" novalidate>
+              <h2 class="h3-card" style="margin-bottom:0.35rem;">Macronutrient Calculator</h2>
+              <p class="muted" style="font-size:0.88rem;margin-bottom:1.15rem;">Breaks your daily calorie target into protein, carbohydrate, and fat grams.</p>
+              <div class="form-grid">
+                <div class="form-field"><label class="form-label" for="macro-cals">Daily Calorie Target (kcal)</label><input class="form-input" id="macro-cals" type="number" min="900" max="6000" value="2000" required><span class="form-error" data-err="macro-cals"></span></div>
+                <div class="form-field"><label class="form-label" for="macro-preset">Preset</label><select class="form-select" id="macro-preset"><option value="custom" selected>Balanced (30P / 40C / 30F)</option><option value="glycemic">Glycemic Focus (28P / 37C / 35F)</option><option value="maintenance">Everyday Balanced (22P / 50C / 28F)</option><option value="protein">Higher Protein (35P / 35C / 30F)</option></select></div>
+                <div class="form-field"><label class="form-label" for="macro-p">Protein (%)</label><input class="form-input" id="macro-p" type="number" min="0" max="100" value="30" required></div>
+                <div class="form-field"><label class="form-label" for="macro-c">Carbohydrates (%)</label><input class="form-input" id="macro-c" type="number" min="0" max="100" value="40" required></div>
+                <div class="form-field form-field--full"><label class="form-label" for="macro-f">Healthy Fats (%)</label><input class="form-input" id="macro-f" type="number" min="0" max="100" value="30" required><span class="form-error" data-err="macro-total"></span></div>
+              </div>
+              <div class="calc-actions"><button type="submit" class="btn btn--primary btn--sm">Calculate Macros</button><button type="button" class="btn btn--outline btn--sm js-macro-reset">Reset</button></div>
+            </form>
+            <div class="calc-output" aria-live="polite">
+              <div class="macro-donut-wrap">
+                <div class="macro-donut">
+                  <svg viewBox="0 0 110 110" aria-hidden="true">
+                    <circle cx="55" cy="55" r="46" fill="none" stroke="#FFFFFF" stroke-width="13"></circle>
+                    <circle class="js-donut-p" cx="55" cy="55" r="46" fill="none" stroke="#122A49" stroke-width="13"></circle>
+                    <circle class="js-donut-c" cx="55" cy="55" r="46" fill="none" stroke="#12558A" stroke-width="13"></circle>
+                    <circle class="js-donut-f" cx="55" cy="55" r="46" fill="none" stroke="#788568" stroke-width="13"></circle>
+                  </svg>
+                  <div class="macro-donut__center"><div><strong style="font-family:var(--font-display);font-size:1.35rem;color:var(--color-navy);" data-macro-kcal>2,000</strong><span style="display:block;font-size:0.72rem;">kcal/day</span></div></div>
+                </div>
+                <div class="macro-legend">
+                  <div class="macro-legend__item"><span><span class="macro-dot" style="background:#122A49;"></span>Protein (<span data-p-pct>30</span>%)</span><strong data-p-grams>150 g/day</strong></div>
+                  <div class="macro-legend__item"><span><span class="macro-dot" style="background:#12558A;"></span>Carbohydrates (<span data-c-pct>40</span>%)</span><strong data-c-grams>200 g/day</strong></div>
+                  <div class="macro-legend__item"><span><span class="macro-dot" style="background:#788568;"></span>Fats (<span data-f-pct>30</span>%)</span><strong data-f-grams>67 g/day</strong></div>
+                </div>
+              </div>
+              <p class="muted" style="font-size:0.88rem;">Calculated using 4 kcal/g (protein &amp; carbs) and 9 kcal/g (fat).</p>
+            </div>
+          </div>
+
+          <!-- 5. Waist-to-Height -->
+          <div class="calc-panel" data-calc-panel="whtr">
+            <form class="calc-form-card js-whtr-form" novalidate>
+              <h2 class="h3-card" style="margin-bottom:0.35rem;">Waist-to-Height Ratio Calculator</h2>
+              <p class="muted" style="font-size:0.88rem;margin-bottom:1.15rem;">Compares waist circumference to height to assess central proportion.</p>
+              <div class="form-grid">
+                <div class="form-field"><label class="form-label" for="whtr-waist">Waist Circumference (cm)</label><input class="form-input" id="whtr-waist" type="number" min="40" max="200" step="0.5" value="78" required><span class="form-error" data-err="whtr-waist"></span></div>
+                <div class="form-field"><label class="form-label" for="whtr-height">Height (cm)</label><input class="form-input" id="whtr-height" type="number" min="100" max="250" step="0.5" value="168" required><span class="form-error" data-err="whtr-height"></span></div>
+              </div>
+              <div class="calc-actions"><button type="submit" class="btn btn--primary btn--sm">Calculate Ratio</button><button type="button" class="btn btn--outline btn--sm js-whtr-reset">Reset</button></div>
+            </form>
+            <div class="calc-output" aria-live="polite">
+              <div><p class="form-label">Waist-to-Height Ratio</p><p class="calc-metric-big" data-whtr-value>0.46</p></div>
+              <span class="calc-status-tag" data-whtr-category>Healthy Central Proportion</span>
+              <div><div class="bmi-meter"><div class="bmi-meter__marker" data-whtr-marker style="left:35%;"></div></div><div class="bmi-scale-labels"><span>&lt; 0.40</span><span>0.40 – 0.49</span><span>0.50 – 0.59</span><span>0.60+</span></div></div>
+              <p class="muted" style="font-size:0.9rem;" data-whtr-note></p>
+            </div>
+          </div>
+
+          <!-- 6. Ideal Weight -->
+          <div class="calc-panel" data-calc-panel="ideal-weight">
+            <form class="calc-form-card js-iw-form" novalidate>
+              <h2 class="h3-card" style="margin-bottom:0.35rem;">Ideal Weight Reference Calculator</h2>
+              <p class="muted" style="font-size:0.88rem;margin-bottom:1.15rem;">Estimates an adult reference weight span from height with limitations explained.</p>
+              <div class="form-grid">
+                <div class="form-field"><label class="form-label" for="iw-height">Height (cm)</label><input class="form-input" id="iw-height" type="number" min="120" max="230" step="0.5" value="168" required><span class="form-error" data-err="iw-height"></span></div>
+                <div class="form-field"><label class="form-label" for="iw-sex">Formula Reference</label><select class="form-select" id="iw-sex"><option value="female" selected>Female Reference (Devine)</option><option value="male">Male Reference (Devine)</option></select></div>
+              </div>
+              <div class="calc-actions"><button type="submit" class="btn btn--primary btn--sm">Calculate Reference</button><button type="button" class="btn btn--outline btn--sm js-iw-reset">Reset</button></div>
+            </form>
+            <div class="calc-output" aria-live="polite">
+              <div><p class="form-label">Healthy Adult BMI Reference Range</p><p class="calc-metric-big" data-iw-range>52.2 – 70.3 kg</p></div>
+              <div class="calc-stat-tile"><p class="calc-stat-tile__label">Devine Point Reference</p><p class="calc-stat-tile__val" data-iw-devine>59.6 kg</p></div>
+              <p class="muted" style="font-size:0.88rem;" data-iw-note></p>
+            </div>
+          </div>
+
+          <div class="clinical-disclaimer" style="margin-top:1.5rem;">
+            <strong>Educational Disclaimer:</strong> These calculators provide general estimates for educational purposes and are not substitutes for individualised medical or nutritional assessment.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top-bar">
+        <div class="footer-brand-wrap">
+          <img src="assets/icons/revera-logo-light.png" alt="REVERA Metabolic Health Logo" class="footer-brand-logo" width="112" height="112">
+          <div><p class="footer-tagline">Turning Risk Into Resilience.</p></div>
+        </div>
+      </div>
+      <div class="footer-bottom" style="border-top:none;padding-top:0;">
+        <div class="footer-copyright-block"><p>&copy; <span data-year></span> REVERA Metabolic Health. All rights reserved.</p><p class="footer-copyright-notice">All content on this website, including text, graphics, logo, branding, website design, photographs, illustrations and original educational materials, is protected by applicable copyright laws. Unauthorised reproduction, distribution, modification or commercial use without prior written permission is prohibited.</p></div>
+        <div class="footer-legal"><a href="privacy-policy.html">Privacy Policy</a><a href="terms-and-conditions.html">Terms &amp; Conditions</a><a href="disclaimer.html">Disclaimer</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/navigation.js" defer></script>
+  <script src="js/animations.js" defer></script>
+  <script src="js/calculators.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

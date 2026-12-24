@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 260" fill="none">
+  <!-- Delicate Botanical Line Illustration: Olive Leaves, Herbs & Natural Seed Forms -->
+  <path d="M40 245C68 188 112 114 178 24" stroke="#1D738B" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M90 162C66 156 49 138 48 114C73 118 89 136 90 162Z" stroke="#1D738B" stroke-width="1.25"/>
+  <path d="M118 124C144 128 164 114 171 92C146 90 126 102 118 124Z" stroke="#091F26" stroke-width="1.25"/>
+  <path d="M138 82C116 74 103 55 105 33C128 39 140 58 138 82Z" stroke="#1D738B" stroke-width="1.25"/>
+  <path d="M68 202C94 208 116 196 124 174C98 171 76 182 68 202Z" stroke="#091F26" stroke-width="1.2"/>
+  <ellipse cx="152" cy="144" rx="7" ry="10" transform="rotate(24 152 144)" stroke="#1D738B" stroke-width="1.2"/>
+  <circle cx="178" cy="24" r="3" fill="#D33B52"/>
+  <circle cx="48" cy="114" r="2" fill="#1D738B" opacity="0.6"/>
+  <circle cx="171" cy="92" r="2" fill="#091F26" opacity="0.45"/>
+</svg>
