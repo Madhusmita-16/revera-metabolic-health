@@ -1,7 +1,7 @@
 # REVERA – Metabolic Health
 
 **Tagline:** *Turning Risk Into Resilience.*  
-**Stack:** Pure HTML, CSS, and Vanilla JavaScript (no Node modules or external frameworks).
+**Stack:** Pure HTML, CSS, and Vanilla JavaScript 
 
 ## Structure
 
