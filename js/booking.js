@@ -1,10 +1,16 @@
 /**
  * REVERA METABOLIC HEALTH — Discovery Call Booking Wizard
- * Pure browser JavaScript wizard for Personal Info, Category A/B dynamic
- * sub-services, time slot selection, validation, and direct Email / WhatsApp send.
+ * Pure browser JavaScript wizard supporting:
+ * - Real-time slot availability, double-booking prevention, on-page Thank You
+ *   confirmation, and automatic Client + Coach emails via Google Apps Script.
+ * - Direct Email / WhatsApp fallback when BOOKING_ENDPOINT is not configured.
  */
 (function () {
   'use strict';
+
+  // Paste your deployed Google Apps Script Web App URL (https://script.google.com/macros/s/.../exec)
+  // to enable live slot reservation, double-booking lock, and automatic Client + Coach emails.
+  const BOOKING_ENDPOINT = '';
 
   const SERVICE_CATALOG = {
     'Clinical Nutrition & Lifestyle Management': [
@@ -81,6 +87,7 @@
     const subGrid = wizard.querySelector('.js-subservice-grid');
     const slotGrid = wizard.querySelector('.js-slot-grid');
     const slotStatusNote = wizard.querySelector('.js-slot-status-note');
+    const submitBtn = wizard.querySelector('.js-bk-submit');
     const alertBox = wizard.querySelector('.js-bk-alert');
 
     if (dateIn) {
@@ -101,9 +108,17 @@
       }
     }
 
-    function goToStep(stepNum) {
+    function showErrorAlert(msg) {
+      if (!alertBox) return;
+      alertBox.className = 'form-status-banner is-error js-bk-alert';
+      alertBox.textContent = msg;
+      alertBox.style.display = 'block';
+      alertBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function goToStep(stepNum, preserveAlert) {
       state.step = stepNum;
-      clearAlert();
+      if (!preserveAlert) clearAlert();
       wizard.querySelectorAll('[data-step-pane]').forEach((pane) => {
         pane.classList.toggle('is-active', Number(pane.dataset.stepPane) === stepNum);
       });
@@ -136,26 +151,61 @@
       });
     }
 
-    function renderSlots() {
+    function renderSlots(slots) {
       if (!slotGrid) return;
       slotGrid.innerHTML = '';
-      DEFAULT_SLOTS.forEach((time) => {
+      slots.forEach(({ time, available }) => {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'slot-btn' + (state.timeSlot === time ? ' is-selected' : '');
-        btn.textContent = time;
-        btn.addEventListener('click', () => {
-          state.timeSlot = time;
-          setError('timeSlot', '');
-          renderSlots();
-        });
+        btn.className = 'slot-btn' + (state.timeSlot === time && available ? ' is-selected' : '');
+        btn.textContent = available ? time : `${time} (Booked)`;
+        btn.disabled = !available;
+        if (available) {
+          btn.addEventListener('click', () => {
+            state.timeSlot = time;
+            setError('timeSlot', '');
+            renderSlots(slots);
+          });
+        }
         slotGrid.appendChild(btn);
       });
+      if (state.timeSlot && !slots.some((s) => s.time === state.timeSlot && s.available)) {
+        state.timeSlot = '';
+      }
     }
 
-    function loadAvailability(dateStr) {
+    async function loadAvailability(dateStr) {
       if (!dateStr) return;
-      renderSlots();
+      if (!BOOKING_ENDPOINT) {
+        renderSlots(DEFAULT_SLOTS.map((time) => ({ time, available: true })));
+        if (slotStatusNote) {
+          slotStatusNote.textContent = `Select your preferred time slot on ${dateStr} (10:00 AM – 7:00 PM IST).`;
+        }
+        return;
+      }
+
+      if (slotStatusNote) {
+        slotStatusNote.textContent = 'Checking live slot availability...';
+      }
+      try {
+        const res = await fetch(`${BOOKING_ENDPOINT}?action=availability&date=${encodeURIComponent(dateStr)}`);
+        const data = await res.json();
+        if (res.ok && Array.isArray(data.slots)) {
+          renderSlots(data.slots);
+          if (slotStatusNote) {
+            const openCount = data.slots.filter((s) => s.available).length;
+            slotStatusNote.textContent =
+              openCount > 0
+                ? `${openCount} consultation slot${openCount === 1 ? '' : 's'} available on ${dateStr}.`
+                : 'All slots on this date are currently reserved. Please choose another date.';
+          }
+          return;
+        }
+      } catch {
+        // Fallback cleanly to open list if offline
+      }
+
+      renderSlots(DEFAULT_SLOTS.map((time) => ({ time, available: true })));
       if (slotStatusNote) {
         slotStatusNote.textContent = `Select your preferred time slot on ${dateStr} (10:00 AM – 7:00 PM IST).`;
       }
@@ -257,29 +307,49 @@
       return ok;
     }
 
-    wizard.querySelectorAll('.js-step-next').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        if (state.step === 1 && !validateStep1()) return;
-        if (state.step === 2 && !validateStep2()) return;
-        if (state.step === 3 && !validateStep3()) return;
-        goToStep(Math.min(4, state.step + 1));
+    function resetWizardForm() {
+      wizard.reset();
+      state.timeSlot = '';
+      state.date = todayISO();
+      if (dateIn) dateIn.value = state.date;
+      state.category = 'Clinical Nutrition & Lifestyle Management';
+      wizard.querySelectorAll('.js-bk-category').forEach((c, idx) => c.classList.toggle('is-selected', idx === 0));
+      renderSubServices();
+      loadAvailability(state.date);
+    }
+
+    function showReservationConfirmation(booking) {
+      if (!alertBox) return;
+      alertBox.className = 'form-status-banner is-success js-bk-alert';
+      alertBox.style.display = 'block';
+      alertBox.textContent = '';
+
+      const titleEl = document.createElement('strong');
+      titleEl.style.display = 'block';
+      titleEl.style.marginBottom = '6px';
+      titleEl.textContent = `Thank you, ${booking.fullName}! Your Discovery Call is reserved.`;
+      alertBox.appendChild(titleEl);
+
+      const summary = document.createElement('div');
+      summary.style.cssText = 'display:grid;gap:4px;font-size:0.88rem;line-height:1.5;';
+
+      const rows = [
+        `Reference ID: ${booking.bookingRef}`,
+        `Service: ${booking.category} — ${booking.subService}`,
+        `Date & Time: ${booking.date} at ${booking.timeSlot}`,
+        `Confirmation emails have been sent to ${booking.email} and Coach Dt. Soumik Agasti (reverametabolichealth@gmail.com).`
+      ];
+
+      rows.forEach((line) => {
+        const p = document.createElement('p');
+        p.style.margin = '0';
+        p.textContent = line;
+        summary.appendChild(p);
       });
-    });
 
-    wizard.querySelectorAll('.js-step-prev').forEach((btn) => {
-      btn.addEventListener('click', () => goToStep(Math.max(1, state.step - 1)));
-    });
-
-    wizard.addEventListener('submit', (e) => {
-      e.preventDefault();
-      clearAlert();
-      if (!validateStep1()) return goToStep(1);
-      if (!validateStep2()) return goToStep(2);
-      if (!validateStep3()) return goToStep(3);
-      if (!validateStep4()) return;
-
-      showBookingSendOptions();
-    });
+      alertBox.appendChild(summary);
+      alertBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
 
     function showBookingSendOptions() {
       if (!alertBox) return;
@@ -302,16 +372,16 @@
       )}&body=${encodeURIComponent(details)}`;
       const waHref = `https://wa.me/917750916169?text=${encodeURIComponent(details)}`;
 
-      alertBox.className = 'form-status-banner is-success js-bk-alert';
+      alertBox.className = 'form-status-banner is-error js-bk-alert';
       alertBox.style.display = 'block';
       alertBox.textContent = '';
 
       const titleStrong = document.createElement('strong');
-      titleStrong.textContent = 'Request prepared — confirm via Email or WhatsApp: ';
+      titleStrong.textContent = 'Slot not reserved yet — send your request below: ';
       alertBox.appendChild(titleStrong);
       alertBox.appendChild(
         document.createTextNode(
-          'Your slot is not booked until you send your details below to Dt. Soumik Agasti.'
+          'Your slot is confirmed once received by Dt. Soumik Agasti via Email or WhatsApp.'
         )
       );
 
@@ -351,6 +421,94 @@
       alertBox.appendChild(actionsRow);
       alertBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
+
+    wizard.querySelectorAll('.js-step-next').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (state.step === 1 && !validateStep1()) return;
+        if (state.step === 2 && !validateStep2()) return;
+        if (state.step === 3 && !validateStep3()) return;
+        goToStep(Math.min(4, state.step + 1));
+      });
+    });
+
+    wizard.querySelectorAll('.js-step-prev').forEach((btn) => {
+      btn.addEventListener('click', () => goToStep(Math.max(1, state.step - 1)));
+    });
+
+    wizard.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      clearAlert();
+      if (!validateStep1()) return goToStep(1);
+      if (!validateStep2()) return goToStep(2);
+      if (!validateStep3()) return goToStep(3);
+      if (!validateStep4()) return;
+
+      if (!BOOKING_ENDPOINT) {
+        showBookingSendOptions();
+        return;
+      }
+
+      const origText = submitBtn ? submitBtn.textContent : '';
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Reserving Slot...';
+      }
+
+      try {
+        const res = await fetch(BOOKING_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            fullName: state.fullName,
+            phone: state.phone,
+            email: state.email,
+            age: Number(state.age),
+            gender: state.gender,
+            category: state.category,
+            subService: state.subService,
+            concern: state.concern,
+            date: state.date,
+            timeSlot: state.timeSlot
+          })
+        });
+
+        const data = await res.json().catch(() => ({}));
+
+        if (data.conflict) {
+          state.timeSlot = '';
+          loadAvailability(state.date);
+          setError('timeSlot', data.error || 'That slot has just been booked. Please pick another.');
+          showErrorAlert(data.error || 'That time slot has just been reserved. Please choose another available slot.');
+          return;
+        }
+
+        if (!res.ok || !data.ok) {
+          showErrorAlert(data.error || 'Unable to reserve your slot right now. Please try again.');
+          return;
+        }
+
+        const confirmed = {
+          bookingRef: data.bookingRef,
+          fullName: state.fullName,
+          email: state.email,
+          category: state.category,
+          subService: state.subService,
+          date: state.date,
+          timeSlot: state.timeSlot
+        };
+
+        resetWizardForm();
+        goToStep(1, true);
+        showReservationConfirmation(confirmed);
+      } catch {
+        showErrorAlert('Could not connect to the booking service. Please try again or reach us directly at +91 77509 16169.');
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = origText;
+        }
+      }
+    });
 
     renderSubServices();
     loadAvailability(state.date);
