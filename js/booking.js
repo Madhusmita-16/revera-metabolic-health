@@ -1,15 +1,15 @@
 /**
  * REVERA METABOLIC HEALTH — Discovery Call Booking Wizard
  * Pure browser JavaScript wizard supporting:
- * - Real-time slot availability, double-booking prevention, on-page Thank You
- *   confirmation, and automatic Client + Coach emails via Google Apps Script.
- * - Direct Email / WhatsApp fallback when BOOKING_ENDPOINT is not configured.
+ * - Automatic Coach notification email + Client Thank You confirmation email
+ *   with full booking details via standalone Google Apps Script (no sheet needed).
+ * - Direct Email / WhatsApp fallback when BOOKING_ENDPOINT is not yet set.
  */
 (function () {
   'use strict';
 
   // Paste your deployed Google Apps Script Web App URL (https://script.google.com/macros/s/.../exec)
-  // to enable live slot reservation, double-booking lock, and automatic Client + Coach emails.
+  // to send Coach + Client confirmation emails automatically on submit.
   const BOOKING_ENDPOINT = '';
 
   const SERVICE_CATALOG = {
@@ -151,61 +151,26 @@
       });
     }
 
-    function renderSlots(slots) {
+    function renderSlots() {
       if (!slotGrid) return;
       slotGrid.innerHTML = '';
-      slots.forEach(({ time, available }) => {
+      DEFAULT_SLOTS.forEach((time) => {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'slot-btn' + (state.timeSlot === time && available ? ' is-selected' : '');
-        btn.textContent = available ? time : `${time} (Booked)`;
-        btn.disabled = !available;
-        if (available) {
-          btn.addEventListener('click', () => {
-            state.timeSlot = time;
-            setError('timeSlot', '');
-            renderSlots(slots);
-          });
-        }
+        btn.className = 'slot-btn' + (state.timeSlot === time ? ' is-selected' : '');
+        btn.textContent = time;
+        btn.addEventListener('click', () => {
+          state.timeSlot = time;
+          setError('timeSlot', '');
+          renderSlots();
+        });
         slotGrid.appendChild(btn);
       });
-      if (state.timeSlot && !slots.some((s) => s.time === state.timeSlot && s.available)) {
-        state.timeSlot = '';
-      }
     }
 
-    async function loadAvailability(dateStr) {
+    function loadSlots(dateStr) {
       if (!dateStr) return;
-      if (!BOOKING_ENDPOINT) {
-        renderSlots(DEFAULT_SLOTS.map((time) => ({ time, available: true })));
-        if (slotStatusNote) {
-          slotStatusNote.textContent = `Select your preferred time slot on ${dateStr} (10:00 AM – 7:00 PM IST).`;
-        }
-        return;
-      }
-
-      if (slotStatusNote) {
-        slotStatusNote.textContent = 'Checking live slot availability...';
-      }
-      try {
-        const res = await fetch(`${BOOKING_ENDPOINT}?action=availability&date=${encodeURIComponent(dateStr)}`);
-        const data = await res.json();
-        if (res.ok && Array.isArray(data.slots)) {
-          renderSlots(data.slots);
-          if (slotStatusNote) {
-            const openCount = data.slots.filter((s) => s.available).length;
-            slotStatusNote.textContent =
-              openCount > 0
-                ? `${openCount} consultation slot${openCount === 1 ? '' : 's'} available on ${dateStr}.`
-                : 'All slots on this date are currently reserved. Please choose another date.';
-          }
-          return;
-        }
-      } catch {
-        // Fallback cleanly to open list if offline
-      }
-
-      renderSlots(DEFAULT_SLOTS.map((time) => ({ time, available: true })));
+      renderSlots();
       if (slotStatusNote) {
         slotStatusNote.textContent = `Select your preferred time slot on ${dateStr} (10:00 AM – 7:00 PM IST).`;
       }
@@ -226,7 +191,7 @@
         state.date = dateIn.value;
         state.timeSlot = '';
         setError('date', '');
-        loadAvailability(state.date);
+        loadSlots(state.date);
       });
     }
 
@@ -315,7 +280,7 @@
       state.category = 'Clinical Nutrition & Lifestyle Management';
       wizard.querySelectorAll('.js-bk-category').forEach((c, idx) => c.classList.toggle('is-selected', idx === 0));
       renderSubServices();
-      loadAvailability(state.date);
+      loadSlots(state.date);
     }
 
     function showReservationConfirmation(booking) {
@@ -326,7 +291,7 @@
 
       const titleEl = document.createElement('strong');
       titleEl.style.display = 'block';
-      titleEl.style.marginBottom = '6px';
+      titleEl.style.marginBottom = '8px';
       titleEl.textContent = `Thank you, ${booking.fullName}! Your Discovery Call is reserved.`;
       alertBox.appendChild(titleEl);
 
@@ -335,14 +300,21 @@
 
       const rows = [
         `Reference ID: ${booking.bookingRef}`,
-        `Service: ${booking.category} — ${booking.subService}`,
-        `Date & Time: ${booking.date} at ${booking.timeSlot}`,
-        `Confirmation emails have been sent to ${booking.email} and Coach Dt. Soumik Agasti (reverametabolichealth@gmail.com).`
+        `Full Name: ${booking.fullName}`,
+        `Phone: ${booking.phone}`,
+        `Email: ${booking.email}`,
+        `Age & Gender: ${booking.age} years, ${booking.gender}`,
+        `Category: ${booking.category}`,
+        `Service Focus: ${booking.subService}`,
+        `Preferred Date & Time: ${booking.date} at ${booking.timeSlot}`,
+        `Concern: ${booking.concern || 'Not specified'}`,
+        `A copy of these details has been sent to ${booking.email}, and Coach Dt. Soumik Agasti has been notified to schedule your call.`
       ];
 
-      rows.forEach((line) => {
+      rows.forEach((line, idx) => {
         const p = document.createElement('p');
-        p.style.margin = '0';
+        p.style.margin = idx === rows.length - 1 ? '6px 0 0' : '0';
+        if (idx === rows.length - 1) p.style.fontWeight = '600';
         p.textContent = line;
         summary.appendChild(p);
       });
@@ -473,26 +445,21 @@
         });
 
         const data = await res.json().catch(() => ({}));
-
-        if (data.conflict) {
-          state.timeSlot = '';
-          loadAvailability(state.date);
-          setError('timeSlot', data.error || 'That slot has just been booked. Please pick another.');
-          showErrorAlert(data.error || 'That time slot has just been reserved. Please choose another available slot.');
-          return;
-        }
-
         if (!res.ok || !data.ok) {
-          showErrorAlert(data.error || 'Unable to reserve your slot right now. Please try again.');
+          showErrorAlert(data.error || 'Unable to send your booking confirmation right now. Please try again.');
           return;
         }
 
         const confirmed = {
           bookingRef: data.bookingRef,
           fullName: state.fullName,
+          phone: state.phone,
           email: state.email,
+          age: state.age,
+          gender: state.gender,
           category: state.category,
           subService: state.subService,
+          concern: state.concern,
           date: state.date,
           timeSlot: state.timeSlot
         };
@@ -511,7 +478,7 @@
     });
 
     renderSubServices();
-    loadAvailability(state.date);
+    loadSlots(state.date);
   }
 
   document.addEventListener('DOMContentLoaded', () => {
