@@ -10,7 +10,7 @@
 
   // Paste your deployed Google Apps Script Web App URL (https://script.google.com/macros/s/.../exec)
   // to send Coach + Client confirmation emails automatically on submit.
-  const BOOKING_ENDPOINT = '';
+  const BOOKING_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzxTLVZB6rHFb6UxFB8nyst1NKZVJkv0gG5JamxYN0nBiRFFsmavkV5CBIOz7zd1bJLmg/exec';
 
   const SERVICE_CATALOG = {
     'Clinical Nutrition & Lifestyle Management': [
